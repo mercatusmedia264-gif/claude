@@ -5,7 +5,7 @@
 3.66-12.0 s  illustrated character over inked indigo gym (slow parallax push-in)
              + the v2 overlays at the v2 timings (tag, title, NIV badge, loading bar, CTA)
 
-usage: python3 render.py <v2.mp4> <workdir with char.png/bg.png/char_shadow.png/clean074.png> <out.mp4>
+usage: python3 render.py <v2.mp4> layers <out.mp4>
 """
 import subprocess, sys, math
 import numpy as np, cv2

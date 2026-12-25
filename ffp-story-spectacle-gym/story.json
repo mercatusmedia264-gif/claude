@@ -1,11 +1,14 @@
 {
-  "jour": "SAM.",
-  "quand": "DEMAIN",
-  "etiquette": "C'EST DEMAIN · À NE PAS RATER",
+  "intro": [
+    { "photo": "assets/photo-ponts.jpg", "mot": "SOUPLESSE" },
+    { "photo": "assets/photo-equilibre.jpg", "mot": "ÉQUILIBRE" },
+    { "photo": "assets/photo-coach.jpg", "mot": "PRÉCISION" }
+  ],
   "surtitre": "SPECTACLE DE",
   "titre": "GYMNASTIQUE",
-  "lignes": [
-    { "nom": "SAMEDI", "detail": "", "valeur": "26 DÉC." },
-    { "nom": "INFOS", "detail": "FIT FIGHT PRO", "valeur": "0770 96 31 77" }
-  ]
+  "quand": "DEMAIN",
+  "date": "SAMEDI 26 DÉCEMBRE",
+  "heure": "11H00",
+  "lieu": "",
+  "infos": "0770 96 31 77"
 }

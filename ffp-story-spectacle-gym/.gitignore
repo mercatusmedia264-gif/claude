@@ -1,3 +1,4 @@
-# Dépôt public : photo et rendus montrent des élèves mineures, ne pas publier sans accord
-assets/photo-gym.jpg
+# Dépôt public : photos et rendus montrent des élèves mineures, ne pas publier sans accord
+assets/photo-*.jpg
+assets/gymnaste-cut.png
 out/

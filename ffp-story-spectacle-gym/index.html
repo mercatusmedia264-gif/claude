@@ -3,59 +3,77 @@
 @font-face{font-family:BC;font-weight:700;src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2)}
 @font-face{font-family:BC;font-weight:800;src:url(assets/fonts/barlow-condensed-latin-800-normal.woff2)}
 @font-face{font-family:Grad;src:url(assets/fonts/graduate-latin-400-normal.woff2)}
-*{margin:0;box-sizing:border-box}
-:root{--j:#ece524;--n:#0a0a0a}
+*{margin:0;box-sizing:border-box}:root{--j:#ece524;--n:#0a0a0a}
 body{width:1080px;height:1920px;background:var(--n);overflow:hidden;font-family:BC;position:relative}
-body>*,#ui>*{position:absolute}
-#photo{left:0;top:0;width:1080px;height:1350px;transform-origin:300px 480px;filter:saturate(.95) contrast(1.05)}
-#shade{inset:0;background:
- linear-gradient(180deg,rgba(10,10,10,.62) 0,rgba(10,10,10,.12) 420px,rgba(10,10,10,0) 700px,rgba(10,10,10,.5) 930px,rgba(10,10,10,.93) 1090px,#0a0a0a 1190px)}
-#ui{inset:0}
-#band{left:-40px;top:250px;width:470px;height:104px;background:var(--j);clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}
-#band img{position:absolute;left:102px;top:22px;height:59px}
-#day{right:56px;top:262px;height:80px;display:flex;border:3px solid var(--j);background:rgba(10,10,10,.6);font-weight:800;font-size:46px;line-height:76px}
-#day b{background:var(--j);color:var(--n);padding:0 18px;font-weight:800}#day span{color:#fff;padding:0 20px 0 24px}
-#tapeW{left:0;top:0;width:1080px;height:1920px}
-#tag{left:64px;top:984px;height:62px;padding:0 44px 0 22px;background:var(--j);color:var(--n);font-weight:700;font-size:43px;line-height:63px;letter-spacing:.115em;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
-#sur{left:64px;top:1070px;color:#fff;font-weight:700;font-size:62px;line-height:62px}
-#tit{left:64px;top:1130px;color:#fff;font-family:Grad;white-space:nowrap;line-height:1.1;-webkit-text-stroke:4px #fff;transform-origin:476px 50%}
-#rows{left:64px;top:1290px;width:952px}
-.r{height:96px;border-bottom:2px solid rgba(255,255,255,.2);display:flex;align-items:baseline;color:#fff;font-weight:700;font-size:56px;line-height:98px;white-space:nowrap}
-.r i{font-style:normal;font-weight:600;font-size:36px;letter-spacing:.07em;color:var(--j);margin-left:24px}
-.r b{margin-left:auto;color:var(--j);font-weight:800;font-size:64px}
+body>*,#ui>*,#hero>*{position:absolute}#hero,#ui,#intro{inset:0}canvas{left:0;top:0}
+.ph{left:0;top:0;width:1080px;height:1350px;transform-origin:460px 640px}
+#shade{inset:0;background:linear-gradient(180deg,rgba(10,10,10,.6) 0,rgba(10,10,10,.1) 400px,rgba(10,10,10,0) 700px,rgba(10,10,10,.45) 900px,rgba(10,10,10,.94) 1060px,#0a0a0a 1150px)}
+#wm{left:0;top:1640px;font-family:Grad;font-size:190px;line-height:1.1;white-space:nowrap;color:#fff;-webkit-text-stroke:6px #fff;opacity:.045}
+.pan{position:absolute;left:0;width:1080px;overflow:hidden}.pan img{position:absolute;left:0;width:1080px;transform-origin:50% 50%}
+.pan::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.05) 40%,rgba(10,10,10,.6))}
+.mot{position:absolute;background:var(--n);color:var(--j);font-family:Grad;-webkit-text-stroke:3px var(--j);font-size:86px;line-height:118px;padding:0 56px;clip-path:polygon(30px 0,100% 0,calc(100% - 30px) 100%,0 100%);white-space:nowrap}
+#band{left:-40px;top:250px;width:470px;height:104px;background:var(--j);clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}#band img{position:absolute;left:102px;top:22px;height:59px}
+#surM{left:64px;top:1024px;height:74px;overflow:hidden}#sur{color:#fff;font-weight:700;font-size:68px;line-height:76px}
+#tit{left:64px;top:1096px;color:#fff;font-family:Grad;white-space:nowrap;line-height:1.1;-webkit-text-stroke:4px #fff;display:flex}#tit span{display:block;transform-origin:50% 55%}
+#dem{left:64px;top:1268px;width:452px;height:190px;background:var(--j);color:var(--n);clip-path:polygon(0 0,100% 0,calc(100% - 40px) 100%,0 100%);padding:14px 0 0 28px}
+#dem b{display:block;font-weight:800;font-size:122px;line-height:112px}#dem i{display:block;font-style:normal;font-weight:700;font-size:39px;line-height:48px;letter-spacing:.015em;white-space:nowrap}
+#hr{right:64px;top:1268px;height:190px;line-height:186px;font-weight:800;color:var(--j);white-space:nowrap;transform-origin:50% 50%}
+#inf{left:64px;top:1494px;width:952px;color:#fff;font-weight:700;font-size:56px;line-height:64px}#inf div{display:flex;justify-content:space-between;border-top:2px solid rgba(255,255,255,.22);padding-top:14px;height:82px}#inf b{color:var(--j);font-weight:800}
 </style></head><body>
-<img id="photo" src="assets/photo-gym.jpg"><div id="shade"></div>
-<div id="ui"><svg id="tapeW" viewBox="0 0 1080 1920"></svg>
-<div id="band"><img src="assets/logo-ffp-noir.png"></div><div id="day"><b></b><span></span></div>
-<div id="tag"></div><div id="sur"></div><div id="tit"></div><div id="rows"></div></div>
+<div id="hero"><img class="ph" src="assets/photo-gym.jpg"><div id="shade"></div><canvas id="cb" width="1080" height="1920"></canvas><img id="cut" hidden src="assets/gymnaste-cut.png"><div id="wm">FIT FIGHT PRO FIT FIGHT PRO</div><canvas id="cf" width="1080" height="1920"></canvas></div>
+<div id="ui"><div id="band"><img src="assets/logo-ffp-noir.png"></div><div id="surM"><div id="sur"></div></div><div id="tit"></div>
+<div id="dem"><b></b><i></i></div><div id="hr"></div><div id="inf"></div></div>
+<div id="intro"></div><canvas id="cc" width="1080" height="1920" hidden></canvas>
 <script>
-const $=q=>document.querySelector(q),cl=x=>Math.min(1,Math.max(0,x)),pr=(t,a,d)=>cl((t-a)/d),out=(p,n=4)=>1-(1-p)**n;
-let D;
-// secousse relevée image par image (25 i/s) sur la vidéo de référence, départ t=1.16s
-const SH=[[0,0],[-2,1],[-10,6],[-5,2],[10,-9],[2,-2],[-6,5],[2,-1],[4,-3],[1,0],[-2,2],[-1,1],[0,0]];
-function shake(t){const f=(t-1.12)*25;if(f<=0||f>=SH.length-1)return[0,0];const i=Math.floor(f),k=f-i;return[0,1].map(a=>SH[i][a]*(1-k)+SH[i+1][a]*k)}
-window.init=async d=>{D=d;$('#day b').textContent=d.jour;$('#day span').textContent=d.quand;$('#tag').textContent=d.etiquette;$('#sur').textContent=d.surtitre;$('#tit').textContent=d.titre;
- $('#rows').innerHTML=d.lignes.map(l=>`<div class="r"><span>${l.nom}</span><i>${l.detail||''}</i><b>${l.valeur}</b></div>`).join('');
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],cl=x=>Math.min(1,Math.max(0,x)),pr=(t,a,d)=>cl((t-a)/d);
+const out=(p,n=4)=>1-(1-p)**n,inn=(p,n=3)=>p**n,io=p=>p<.5?4*p**3:1-(-2*p+2)**3/2,back=(p,s=1.6)=>1+(s+1)*(p-1)**3+s*(p-1)**2;
+// panneaux d'intro : haut, hauteur, cadrage photo (décalage y, échelle), entrée, côté du mot
+const PAN=[{y:-10,h:690,oy:-455,s:1.16,t:-.2,d:-1,my:500,mx:60},{y:620,h:690,oy:-345,s:1.1,t:.22,d:1,my:505,mr:60},{y:1250,h:690,oy:15,s:1.1,t:.58,d:-1,my:348,mx:50}],SL=64,OUT=2;
+// ruban : points dans le repère de la photo ; devant la gymnaste à partir de FRONT
+const PTS=[[1300,300],[1130,350],[900,440],[690,455],[520,400],[330,400],[205,500],[165,650],[215,800],[350,900],[520,935],[700,915],[860,865],[1010,880],[1130,950],[1300,930]],FRONT=8.05;
+function cr(u){const n=PTS.length-1,i=Math.min(n-1,Math.max(0,Math.floor(u))),k=u-i,g=j=>PTS[Math.min(n,Math.max(0,j))],[a,b,c,d]=[g(i-1),g(i),g(i+1),g(i+2)];
+ return[0,1].map(m=>.5*(2*b[m]+(c[m]-a[m])*k+(2*a[m]-5*b[m]+4*c[m]-d[m])*k*k+(3*b[m]-a[m]-3*c[m]+d[m])*k**3))}
+function ribbon(cx,t,u0,u1,sc){const n=Math.ceil((u1-u0)*42);if(n<2)return;const q=[];
+ for(let i=0;i<=n;i++){const u=u0+(u1-u0)*i/n,[x,y]=cr(u),am=13;const px=x+am*Math.sin(u*1.7-t*2.1),py=y+am*1.3*Math.cos(u*1.45-t*1.8);
+  const th=1.25+1.15*Math.sin(u*.95-t*1.15)+.35*Math.sin(u*2.3+t*.8),w=39;q.push([px,py,Math.cos(th)*w,Math.sin(th)*w])}
+ cx.save();cx.translate(460,640);cx.scale(sc,sc);cx.translate(-460,-640);
+ for(let i=0;i<n;i++){const a=q[i],b=q[i+1],tx=b[0]-a[0],ty=b[1]-a[1],L=Math.hypot(tx,ty)||1,c=(tx*a[3]-ty*a[2])/L/39;
+  {const f=c>0,k=Math.abs(c),l=f?.80+.2*k:.50+.2*k;const s=f?Math.max(0,1-Math.abs(k-.78)/.2)*26:0;cx.fillStyle=`rgb(${236*l+s},${229*l+s},${36*l+s*2.6})`;cx.strokeStyle=cx.fillStyle;cx.lineWidth=2.6;cx.lineJoin='round'}
+  cx.beginPath();cx.moveTo(a[0]-a[2],a[1]-a[3]);cx.lineTo(a[0]+a[2],a[1]+a[3]);cx.lineTo(b[0]+b[2],b[1]+b[3]);cx.lineTo(b[0]-b[2],b[1]-b[3]);cx.closePath();cx.fill();cx.stroke()}
+ cx.restore()}
+const fit=(e,w,max)=>{e.style.fontSize='100px';e.style.fontSize=Math.min(max,100*w/e.offsetWidth)+'px'};
+window.init=async d=>{
+ $('#intro').innerHTML=d.intro.map((p,i)=>{const P=PAN[i],top=i?SL:0,bot=i<2?SL:0;
+  return`<div class="pan" style="top:${P.y}px;height:${P.h}px;clip-path:polygon(0 ${top}px,100% 0,100% ${P.h-bot-8}px,0 ${P.h-8}px)"><img src="${p.photo}" style="top:${P.oy}px"><div class="mot" style="z-index:2;top:${P.my}px;${P.mr?'right:'+P.mr:'left:'+P.mx}px">${p.mot}</div></div>`}).join('');
+ $('#sur').textContent=d.surtitre;$('#tit').innerHTML=[...d.titre].map(c=>`<span>${c}</span>`).join('');$('#dem b').textContent=d.quand;$('#dem i').textContent=d.date;$('#hr').textContent=d.heure;
+ $('#inf').innerHTML=(d.lieu?`<div><span>LIEU</span><b>${d.lieu}</b></div>`:'')+(d.infos?`<div><span>INFOS</span><b>${d.infos}</b></div>`:'');
  await Promise.all(['600 20px BC','700 20px BC','800 20px BC','20px Grad'].map(f=>document.fonts.load(f,'AÉ')));await document.fonts.ready;
- $('#tit').style.fontSize='100px';$('#tit').style.fontSize=Math.min(150,100*948/$('#tit').offsetWidth)+'px';
- await Promise.all([...document.images].map(i=>i.decode()));};
+ fit($('#tit'),944,150);fit($('#hr'),452,232);await Promise.all([...document.images].map(i=>i.decode()))};
 window.seek=t=>{
- const[sx,sy]=shake(t);
- $('#photo').style.opacity=out(pr(t,0,.6),1.6);
- $('#photo').style.transform=`translate(${sx*.6}px,${sy*.6}px) scale(${1.025+.0074*t})`;
- $('#ui').style.transform=`translate(${sx}px,${sy}px)`;
- let p=out(pr(t,.16,.5));$('#band').style.transform=`translateX(${-440*(1-p)}px)`;$('#band').style.opacity=cl(.45+pr(t,.16,.36)*.55)*(t>=.16);
- // ruban : se déroule de gauche à droite, puis défile lentement
- p=out(pr(t,.38,.26),1.5);const w=1140*p,off=(27*t)%73.3;let s='';
- for(let x=-150+off;x<1200;x+=73.3)s+=`<path d="M${x} 21L${x+38} -21L${x+75} -21L${x+37} 21Z"/>`;
- $('#tapeW').innerHTML=`<defs><clipPath id="c"><rect x="-30" y="-27" width="${w}" height="54"/></clipPath><clipPath id="d"><rect x="-60" y="-19" width="1300" height="38"/></clipPath></defs>
- <g transform="translate(0 936) rotate(-3.92)"><g clip-path="url(#c)"><rect x="-60" y="-24" width="1300" height="48" fill="#0a0a0a"/><g clip-path="url(#d)" fill="#ece524">${s}</g></g></g>`;
- p=pr(t,.56,.28);$('#day').style.opacity=p;$('#day').style.transform=`translateX(${24*(1-out(p,3))}px)`;
- p=out(pr(t,.62,.26));$('#tag').style.transform=`translateX(${-820*(1-p)}px)`;$('#tag').style.opacity=t>=.62?1:0;
- p=pr(t,.86,.36);$('#sur').style.opacity=p;
- // impact : 1.8 -> 0.9 -> 1
- let k;if(t<1.08)k=1.8-.9*out(pr(t,.86,.22),2.2);else k=.9+.1*out(pr(t,1.08,.5),3);
- $('#tit').style.opacity=pr(t,.85,.1);$('#tit').style.transform=`scale(${k})`;
- document.querySelectorAll('.r').forEach((r,i)=>{const p=pr(t,1.64+.2*i,.42);r.style.opacity=p;r.style.transform=`translateY(${36*(1-out(p,3))}px)`});
+ // 1. intro : trois panneaux qui claquent, puis s'ouvrent
+ $('#intro').style.display=t<OUT+.45?'block':'none';
+ $$('.pan').forEach((e,i)=>{const P=PAN[i],a=out(pr(t,P.t,.42),4),z=inn(pr(t,OUT+.05*i,.32),3);e.style.transform=`translateX(${P.d*1140*(1-a)-P.d*1200*z}px)`;
+  e.children[0].style.transform=`scale(${P.s+.1*(1-out(pr(t,P.t,1.2),3))+.02*t})`;const m=pr(t,P.t+.24,.34);e.children[1].style.opacity=m>0?1:0;e.children[1].style.transform=`translateX(${P.d*-420*(1-back(m,1.2))}px)`});
+ // 2. photo héros + ruban
+ $('#hero').style.opacity=t>=OUT-.05?1:0;const h=t-OUT,sc=1.02+.26*(1-out(pr(t,OUT,.9),4))+.0045*Math.max(0,h);
+ $$('.ph').forEach(e=>e.style.transform=`scale(${sc})`);
+ const N=PTS.length-1,head=N*io(pr(t,2.2,1.5)),b=$('#cb').getContext('2d'),f=$('#cf').getContext('2d');b.clearRect(0,0,1080,1920);f.clearRect(0,0,1080,1920);
+ if(head>.05)ribbon(b,t,0,Math.min(head,FRONT),sc);
+ // gymnaste détourée par-dessus le ruban, avec le même dégradé que la photo
+ const g=$('#cc').getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,1080,1920);g.setTransform(sc,0,0,sc,460*(1-sc),640*(1-sc));g.drawImage($('#cut'),0,0);g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-atop';
+ const G=g.createLinearGradient(0,0,0,1920);[[0,.6],[400,.1],[700,0],[900,.45],[1060,.94],[1150,1]].forEach(([y,a])=>G.addColorStop(y/1920,`rgba(10,10,10,${a})`));g.fillStyle=G;g.fillRect(0,0,1080,1920);b.drawImage($('#cc'),0,0);
+ if(head>FRONT){ribbon(f,t,FRONT-.02,head,sc);f.save();f.globalCompositeOperation='destination-over';f.filter='brightness(0) opacity(.5) blur(12px)';f.drawImage(f.canvas,6,20);f.restore()}
+ $('#wm').style.transform=`translateX(${-60-12*t}px)`;
+ // 3. titres
+ let p=out(pr(t,2.4,.45));$('#band').style.transform=`translateX(${-440*(1-p)}px)`;
+ p=out(pr(t,3.5,.4));$('#sur').style.transform=`translateY(${82*(1-p)}px)`;
+ $$('#tit span').forEach((e,i)=>{const q=pr(t,2.95+.055*i,.62),y=q<1?260*(1-q)**1.4-90*Math.sin(Math.PI*q):0,r=-360*(1-out(q,2.2)),l=pr(t,2.95+.055*i+.62,.22),sq=Math.sin(Math.PI*l)*.09*(1-l);
+  e.style.opacity=pr(q,0,.18);e.style.transform=`translateY(${y+sq*60}px) rotate(${r}deg) scale(${1+sq},${1-sq})`});
+ // 4. demain / heure / infos
+ p=out(pr(t,3.95,.42));$('#dem').style.transform=`translateX(${-540*(1-p)}px)`;
+ p=pr(t,4.3,.2);const k=t<4.5?2.1-1.14*inn(p,1.5):.96+.04*out(pr(t,4.5,.3),3);$('#hr').style.opacity=pr(t,4.3,.1);
+ const pu=6.4;const pul=Math.sin(Math.PI*pr(t,pu,.4))*.05;$('#hr').style.transform=`scale(${k+pul})`;
+ const s=t-4.5,am=s>0&&s<.4?11*(1-s/.4)**2:0;$('#ui').style.transform=`translate(${am*Math.sin(s*95)}px,${am*Math.cos(s*78)}px)`;
+ $$('#inf div').forEach((e,i)=>{p=pr(t,4.85+.15*i,.4);e.style.opacity=p;e.style.transform=`translateY(${34*(1-out(p,3))}px)`});
 };
 </script></body></html>

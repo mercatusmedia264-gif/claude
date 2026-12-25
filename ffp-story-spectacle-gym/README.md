@@ -1,8 +1,9 @@
-# FFP · story « spectacle de gymnastique »
+# FFP · story « spectacle de gymnastique » (v2)
 
-Reprend l'animation de `ffp-story-lundi-matin-2-programme.mp4` (1080x1920, 8 s, sans son).
+1080x1920, 30 i/s, 10 s, sans son. Intro en trois panneaux, puis ruban de GR autour de la gymnaste, titre en salto, date et heure.
 
-- Textes : `story.json`. Une ligne de plus dans `lignes` (heure, lieu) s'anime toute seule.
-- Rendu : `node render.js` écrit `out/ffp-story-spectacle-gymnastique.mp4` ; `--stills` sort 10 images de contrôle.
-- Photo : `ffp-gym-14.jpg` (Drive, dossier carrousel-gymnastique).
-- `assets/photo-gym.jpg` et `out/` ne sont pas versionnés (élèves mineures, dépôt public) : remettre la photo depuis Drive et créer `out/` avant le rendu.
+- Textes : `story.json`. Remplir `lieu` ajoute une ligne animée ; vérifier alors la zone basse avec `--stills`.
+- Rendu : `node render.js` écrit `out/ffp-story-spectacle-gymnastique-v2.mp4` ; `--stills` sort des images de contrôle.
+- Photos non versionnées (élèves mineures, dépôt public). Drive, dossier carrousel-gymnastique, à copier dans `assets/` :
+  `ffp-gym-14` → `photo-gym.jpg`, `ffp-gym-10` → `photo-ponts.jpg`, `ffp-gym-04` → `photo-equilibre.jpg`, `ffp-gym-09` → `photo-coach.jpg`.
+- Détourage : `python3 detourage.py assets` (OpenCV, en local) écrit `assets/gymnaste-cut.png`.

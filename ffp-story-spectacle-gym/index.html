@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>FFP story spectacle</title><style>
+@font-face{font-family:BC;font-weight:600;src:url(assets/fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:BC;font-weight:700;src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:BC;font-weight:800;src:url(assets/fonts/barlow-condensed-latin-800-normal.woff2)}
+@font-face{font-family:Grad;src:url(assets/fonts/graduate-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+:root{--j:#ece524;--n:#0a0a0a}
+body{width:1080px;height:1920px;background:var(--n);overflow:hidden;font-family:BC;position:relative}
+body>*,#ui>*{position:absolute}
+#photo{left:0;top:0;width:1080px;height:1350px;transform-origin:300px 480px;filter:saturate(.95) contrast(1.05)}
+#shade{inset:0;background:
+ linear-gradient(180deg,rgba(10,10,10,.62) 0,rgba(10,10,10,.12) 420px,rgba(10,10,10,0) 700px,rgba(10,10,10,.5) 930px,rgba(10,10,10,.93) 1090px,#0a0a0a 1190px)}
+#ui{inset:0}
+#band{left:-40px;top:250px;width:470px;height:104px;background:var(--j);clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%)}
+#band img{position:absolute;left:102px;top:22px;height:59px}
+#day{right:56px;top:262px;height:80px;display:flex;border:3px solid var(--j);background:rgba(10,10,10,.6);font-weight:800;font-size:46px;line-height:76px}
+#day b{background:var(--j);color:var(--n);padding:0 18px;font-weight:800}#day span{color:#fff;padding:0 20px 0 24px}
+#tapeW{left:0;top:0;width:1080px;height:1920px}
+#tag{left:64px;top:984px;height:62px;padding:0 44px 0 22px;background:var(--j);color:var(--n);font-weight:700;font-size:43px;line-height:63px;letter-spacing:.115em;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+#sur{left:64px;top:1070px;color:#fff;font-weight:700;font-size:62px;line-height:62px}
+#tit{left:64px;top:1130px;color:#fff;font-family:Grad;white-space:nowrap;line-height:1.1;-webkit-text-stroke:4px #fff;transform-origin:476px 50%}
+#rows{left:64px;top:1290px;width:952px}
+.r{height:96px;border-bottom:2px solid rgba(255,255,255,.2);display:flex;align-items:baseline;color:#fff;font-weight:700;font-size:56px;line-height:98px;white-space:nowrap}
+.r i{font-style:normal;font-weight:600;font-size:36px;letter-spacing:.07em;color:var(--j);margin-left:24px}
+.r b{margin-left:auto;color:var(--j);font-weight:800;font-size:64px}
+</style></head><body>
+<img id="photo" src="assets/photo-gym.jpg"><div id="shade"></div>
+<div id="ui"><svg id="tapeW" viewBox="0 0 1080 1920"></svg>
+<div id="band"><img src="assets/logo-ffp-noir.png"></div><div id="day"><b></b><span></span></div>
+<div id="tag"></div><div id="sur"></div><div id="tit"></div><div id="rows"></div></div>
+<script>
+const $=q=>document.querySelector(q),cl=x=>Math.min(1,Math.max(0,x)),pr=(t,a,d)=>cl((t-a)/d),out=(p,n=4)=>1-(1-p)**n;
+let D;
+// secousse relevée image par image (25 i/s) sur la vidéo de référence, départ t=1.16s
+const SH=[[0,0],[-2,1],[-10,6],[-5,2],[10,-9],[2,-2],[-6,5],[2,-1],[4,-3],[1,0],[-2,2],[-1,1],[0,0]];
+function shake(t){const f=(t-1.12)*25;if(f<=0||f>=SH.length-1)return[0,0];const i=Math.floor(f),k=f-i;return[0,1].map(a=>SH[i][a]*(1-k)+SH[i+1][a]*k)}
+window.init=async d=>{D=d;$('#day b').textContent=d.jour;$('#day span').textContent=d.quand;$('#tag').textContent=d.etiquette;$('#sur').textContent=d.surtitre;$('#tit').textContent=d.titre;
+ $('#rows').innerHTML=d.lignes.map(l=>`<div class="r"><span>${l.nom}</span><i>${l.detail||''}</i><b>${l.valeur}</b></div>`).join('');
+ await Promise.all(['600 20px BC','700 20px BC','800 20px BC','20px Grad'].map(f=>document.fonts.load(f,'AÉ')));await document.fonts.ready;
+ $('#tit').style.fontSize='100px';$('#tit').style.fontSize=Math.min(150,100*948/$('#tit').offsetWidth)+'px';
+ await Promise.all([...document.images].map(i=>i.decode()));};
+window.seek=t=>{
+ const[sx,sy]=shake(t);
+ $('#photo').style.opacity=out(pr(t,0,.6),1.6);
+ $('#photo').style.transform=`translate(${sx*.6}px,${sy*.6}px) scale(${1.025+.0074*t})`;
+ $('#ui').style.transform=`translate(${sx}px,${sy}px)`;
+ let p=out(pr(t,.16,.5));$('#band').style.transform=`translateX(${-440*(1-p)}px)`;$('#band').style.opacity=cl(.45+pr(t,.16,.36)*.55)*(t>=.16);
+ // ruban : se déroule de gauche à droite, puis défile lentement
+ p=out(pr(t,.38,.26),1.5);const w=1140*p,off=(27*t)%73.3;let s='';
+ for(let x=-150+off;x<1200;x+=73.3)s+=`<path d="M${x} 21L${x+38} -21L${x+75} -21L${x+37} 21Z"/>`;
+ $('#tapeW').innerHTML=`<defs><clipPath id="c"><rect x="-30" y="-27" width="${w}" height="54"/></clipPath><clipPath id="d"><rect x="-60" y="-19" width="1300" height="38"/></clipPath></defs>
+ <g transform="translate(0 936) rotate(-3.92)"><g clip-path="url(#c)"><rect x="-60" y="-24" width="1300" height="48" fill="#0a0a0a"/><g clip-path="url(#d)" fill="#ece524">${s}</g></g></g>`;
+ p=pr(t,.56,.28);$('#day').style.opacity=p;$('#day').style.transform=`translateX(${24*(1-out(p,3))}px)`;
+ p=out(pr(t,.62,.26));$('#tag').style.transform=`translateX(${-820*(1-p)}px)`;$('#tag').style.opacity=t>=.62?1:0;
+ p=pr(t,.86,.36);$('#sur').style.opacity=p;
+ // impact : 1.8 -> 0.9 -> 1
+ let k;if(t<1.08)k=1.8-.9*out(pr(t,.86,.22),2.2);else k=.9+.1*out(pr(t,1.08,.5),3);
+ $('#tit').style.opacity=pr(t,.85,.1);$('#tit').style.transform=`scale(${k})`;
+ document.querySelectorAll('.r').forEach((r,i)=>{const p=pr(t,1.64+.2*i,.42);r.style.opacity=p;r.style.transform=`translateY(${36*(1-out(p,3))}px)`});
+};
+</script></body></html>
